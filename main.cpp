@@ -34,6 +34,7 @@ void browse_by_category(map<string, vector<Product>> &categories);
 void add_to_cart(vector<Product> &products, list<CartItem> &cart);
 void display_cart(list<CartItem> cart);
 void change_quantity(list<CartItem> &cart);
+void remove_from_cart(list<CartItem> &cart);
 
 
 int main() {
@@ -96,7 +97,7 @@ int main() {
             add_to_cart(products, cart);
         }
 
-        else if(choice == 5 || choice == 7 || choice == 8){
+        else if(choice == 7 || choice == 8){
             cout << "Coming soon" << endl;
         }
 
@@ -108,6 +109,11 @@ int main() {
         // change quantity of a product in the cart
         else if(choice == 4){
             change_quantity(cart);
+        }
+
+        // remove item from cart
+        else if(choice == 5){
+            remove_from_cart(cart);
         }
 
         else if (choice == 9){
@@ -304,4 +310,41 @@ void change_quantity(list<CartItem> &cart){
         cout << "Invalid quantity" << endl;
     }
 
+}
+
+// remove an item from the cart - I need to select item again - all that is duplicated with change quantity function
+void remove_from_cart(list<CartItem> &cart){
+
+    if (cart.empty()){
+        cout << "Cart is empty" << endl;
+        return;
+    }
+
+    int c = 1;
+    int choice;
+
+    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
+        cout << c << ". " << it->product.name << endl;
+        c++;
+    }
+
+    cout << "Select item: ";
+
+    if (!(cin >> choice)){
+        return;
+    }
+
+    if (choice < 1 || choice > (int)cart.size()){
+        cout << "Invalid item number" << endl;
+        return;
+    }
+
+    list<CartItem>::iterator it = cart.begin();
+
+    for (int i = 1; i < choice; i++){
+        it++;
+    }
+
+    cart.erase(it);
+    cout << "Item removed from cart" << endl;
 }
