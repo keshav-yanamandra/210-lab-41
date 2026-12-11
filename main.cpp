@@ -33,6 +33,7 @@ void browse_products(vector<Product> products);
 void browse_by_category(map<string, vector<Product>> &categories);
 void add_to_cart(vector<Product> &products, list<CartItem> &cart);
 void display_cart(list<CartItem> cart);
+void change_quantity(list<CartItem> &cart);
 
 
 int main() {
@@ -95,13 +96,18 @@ int main() {
             add_to_cart(products, cart);
         }
 
-        else if(choice == 4 || choice == 5 || choice == 7 || choice == 8){
+        else if(choice == 5 || choice == 7 || choice == 8){
             cout << "Coming soon" << endl;
         }
 
         // display cart - first I need to see what is in the cart after adding
         else if (choice == 6) {
             display_cart(cart);
+        }
+
+        // change quantity of a product in the cart
+        else if(choice == 4){
+            change_quantity(cart);
         }
 
         else if (choice == 9){
@@ -255,3 +261,24 @@ void display_cart(list<CartItem> cart){
     }
 }
 
+// change quantity of item in cart
+void change_quantity(list<CartItem> &cart){
+
+    //first I need to select the item
+    int c = 1;
+    int choice;
+
+    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
+        cout << c << ". " << it->product.name << endl;
+        c++;
+    }
+
+    cout << "Select item: ";
+
+    if (!(cin >> choice)){
+        return;
+    }
+
+    cout << "item selected " << choice <<endl;
+
+}
