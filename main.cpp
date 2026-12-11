@@ -8,6 +8,8 @@
 #include <vector>
 #include <iomanip>
 #include <map>
+#include <list>
+
 
 using namespace std;
 
@@ -20,15 +22,24 @@ struct Product {
     int stock;
 };
 
+//struct for storing items in a cart
+struct CartItem {
+    Product product;
+    int quantity;
+};
+
 void menu();
 void browse_products(vector<Product> products);
 void browse_by_category(map<string, vector<Product>> &categories);
+void add_to_cart(vector<Product> &products, list<CartItem> &cart);
 
 
 int main() {
 
     vector<Product> products;
     map<string, vector<Product>> categories;
+    //for the cart
+    list<CartItem> cart;
 
     ifstream fin("products.txt");
 
@@ -78,7 +89,12 @@ int main() {
             browse_by_category(categories);
         }
 
-        else if(choice >= 2 && choice <= 8){
+        // adding product to cart
+        else if (choice == 3) {
+            add_to_cart(products, cart);
+        }
+
+        else if(choice >= 4 && choice <= 8){
             cout << "Coming soon" << endl;
         }
 
@@ -159,5 +175,14 @@ void browse_by_category(map<string, vector<Product>> &categories) {
     else{
         cout << "Category not found" << endl;
     }
+
+}
+
+// adds a product to the cart
+void add_to_cart(vector<Product> &products, list<CartItem> &cart){
+    //i need to implement this function
+    cout << "need to code for add product" << endl;
+    cout << "products: " << products.size() << endl;
+    cout << "items in cart: " << cart.size() << endl;
 
 }
