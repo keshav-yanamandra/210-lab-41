@@ -35,6 +35,7 @@ void add_to_cart(vector<Product> &products, list<CartItem> &cart);
 void display_cart(list<CartItem> cart);
 void change_quantity(list<CartItem> &cart);
 void remove_from_cart(list<CartItem> &cart);
+int select_item(list<CartItem> cart);
 
 
 int main() {
@@ -270,20 +271,13 @@ void display_cart(list<CartItem> cart){
 // change quantity of item in cart
 void change_quantity(list<CartItem> &cart){
 
-    //first I need to select the item
-    int c = 1;
-    int choice;
-
-    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
-        cout << c << ". " << it->product.name << endl;
-        c++;
-    }
-
-    cout << "Select item: ";
-
-    if (!(cin >> choice)){
+    if (cart.empty()){
+        cout << "Cart is empty" << endl;
         return;
     }
+
+    int choice = select_item(cart);
+
 
     cout << "item selected " << choice <<endl;
 
@@ -312,7 +306,7 @@ void change_quantity(list<CartItem> &cart){
 
 }
 
-// remove an item from the cart - I need to select item again - all that is duplicated with change quantity function
+// remove an item from the cart
 void remove_from_cart(list<CartItem> &cart){
 
     if (cart.empty()){
@@ -320,19 +314,7 @@ void remove_from_cart(list<CartItem> &cart){
         return;
     }
 
-    int c = 1;
-    int choice;
-
-    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
-        cout << c << ". " << it->product.name << endl;
-        c++;
-    }
-
-    cout << "Select item: ";
-
-    if (!(cin >> choice)){
-        return;
-    }
+    int choice = select_item(cart);
 
     if (choice < 1 || choice > (int)cart.size()){
         cout << "Invalid item number" << endl;
@@ -347,4 +329,24 @@ void remove_from_cart(list<CartItem> &cart){
 
     cart.erase(it);
     cout << "Item removed from cart" << endl;
+}
+
+// writing a function for select an item from the cart 
+int select_item(list<CartItem> cart){
+
+    int c = 1;
+    int choice;
+
+    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
+        cout << c << ". " << it->product.name << endl;
+        c++;
+    }
+
+    cout << "Select item: ";
+
+    if (!(cin >> choice)){
+        return 0;
+    }
+
+    return choice;
 }
