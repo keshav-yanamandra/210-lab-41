@@ -22,6 +22,7 @@ struct Product {
 
 void menu();
 void browse_products(vector<Product> products);
+void browse_by_category(map<string, vector<Product>> &categories);
 
 
 int main() {
@@ -71,6 +72,10 @@ int main() {
 
             browse_products(products);
 
+        }
+        // calling browse category
+        else if (choice == 2) {
+            browse_by_category(categories);
         }
 
         else if(choice >= 2 && choice <= 8){
@@ -125,5 +130,18 @@ void browse_products(vector<Product> products){
         cout << setw(15) << products[i].category;
         cout << setw(10) << fixed << setprecision(2) << products[i].price;
         cout << setw(10) << products[i].stock << endl;
+    }
+}
+
+// display products by categories
+void browse_by_category(map<string, vector<Product>> &categories) {
+
+    cout << endl;
+    cout << "Product categories:" << endl;
+    cout << "-------------------" << endl;
+    
+
+    for(map<string, vector<Product>>::iterator it = categories.begin(); it != categories.end(); it++){
+        cout << it->first << endl;
     }
 }
