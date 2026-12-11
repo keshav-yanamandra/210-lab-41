@@ -281,4 +281,27 @@ void change_quantity(list<CartItem> &cart){
 
     cout << "item selected " << choice <<endl;
 
+    if (choice < 1 || choice > (int)cart.size()){
+        cout << "Invalid item number" << endl;
+        return;
+    }
+
+    list<CartItem>::iterator it = cart.begin();
+
+    for (int i = 1; i < choice; i++){
+        it++;
+    }
+
+    int quantity;
+    cout << "Enter new quantity: ";
+    cin >> quantity;
+
+    if (cin && quantity > 0){
+        it->quantity = quantity;
+        cout << "Quantity changed" << endl;
+    }
+    else{
+        cout << "Invalid quantity" << endl;
+    }
+
 }
