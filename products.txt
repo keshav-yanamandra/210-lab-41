@@ -1,0 +1,24 @@
+CL001 Cleats 249.99 8 Nike Mercurial Superfly 10 Elite
+CL002 Cleats 129.99 14 Adidas Predator Elite FG
+CL003 Cleats 84.99 21 Puma Future 8 Ultimate
+CL004 Cleats 54.99 30 New Balance Furon V7 Dispatch
+BA001 Balls 164.99 5 Adidas UEFA Champions League Pro Match Ball
+BA002 Balls 44.99 26 Nike Academy Team Ball Size 5
+BA003 Balls 29.99 40 Puma Orbita 3 Training Ball
+BA004 Balls 24.99 18 Select Numero 10 Size 4
+GK001 Goalkeeper 119.99 6 Reusch Attrakt Gold X Gloves
+GK002 Goalkeeper 74.99 11 Adidas Predator Pro Goalkeeper Gloves
+GK003 Goalkeeper 44.99 17 Nike Vapor Grip 3 Gloves
+GK004 Goalkeeper 27.99 23 Storelli Gladiator Goalkeeper Jersey
+AP001 Apparel 89.99 9 Nike Dri FIT Academy Training Jacket
+AP002 Apparel 59.99 16 Adidas Tiro 25 Training Pants
+AP003 Apparel 34.99 28 Puma teamRISE Match Jersey
+AP004 Apparel 12.99 45 Nike Classic Cushioned Crew Socks
+SG001 Shinguards 44.99 7 Storelli Bodyshield Leg Guards
+SG002 Shinguards 29.99 13 Nike Mercurial Lite Shin Guards
+SG003 Shinguards 19.99 24 Adidas X League Shin Guards
+SG004 Shinguards 12.99 33 Vizari Malaga Youth Shin Guards
+TR001 Training 39.99 10 Pop Up Soccer Goal Pair
+TR002 Training 27.99 19 Speed and Agility Ladder 20 Foot
+TR003 Training 18.99 31 Agility Cone Set 50 Pack
+TR004 Training 9.99 38 Rebounder Training Net 4 by 4
