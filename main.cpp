@@ -144,4 +144,20 @@ void browse_by_category(map<string, vector<Product>> &categories) {
     for(map<string, vector<Product>>::iterator it = categories.begin(); it != categories.end(); it++){
         cout << it->first << endl;
     }
+
+    //now show the products for a given category
+    string c;
+
+    cout << "Enter category: ";
+    cin >> c;
+
+    map<string, vector<Product>>::iterator it = categories.find(c);
+
+    if (it != categories.end()){
+        browse_products(it->second);
+    }
+    else{
+        cout << "Category not found" << endl;
+    }
+
 }
