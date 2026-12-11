@@ -1,6 +1,6 @@
 // Keshav Yanamandra
 // COMSC-210-5293, Fall 2026
-// Lab 40 
+// Lab 41
 
 #include <string>
 #include <iostream>
@@ -20,6 +20,8 @@ struct Product {
 };
 
 void menu();
+void browse_products(vector<Product> products);
+
 
 int main() {
 
@@ -57,25 +59,8 @@ int main() {
         // browse all products
         if (choice == 1) {
 
-            cout << left << setw(8) << "SKU";
-            cout << setw(50) << "Name";
-            cout << setw(15) << "Category";
-            cout << setw(10) << "Price";
-            cout << setw(10) << "Stock" << endl;
-            
-            cout << left << setw(8) << "---";
-            cout << setw(50) << "----";
-            cout << setw(15) << "--------";
-            cout << setw(10) << "-----";
-            cout << setw(10) << "-----" << endl;
+            browse_products(products);
 
-            for (unsigned int i = 0; i < products.size(); i++) {
-                cout << setw(8) << products[i].sku;
-                cout << setw(50) << products[i].name;
-                cout << setw(15) << products[i].category;
-                cout << setw(10) << fixed << setprecision(2) << products[i].price;
-                cout << setw(10) << products[i].stock << endl;
-            }
         }
 
         else if(choice >= 2 && choice <= 8){
@@ -108,4 +93,27 @@ void menu() {
     cout << "8. View order history" << endl;
     cout << "9. Exit" << endl;
     cout << "Enter choice: ";
+}
+
+// moving code to a finction for browse products
+void browse_products(vector<Product> products){
+    cout << left << setw(8) << "SKU";
+    cout << setw(50) << "Name";
+    cout << setw(15) << "Category";
+    cout << setw(10) << "Price";
+    cout << setw(10) << "Stock" << endl;
+    
+    cout << left << setw(8) << "---";
+    cout << setw(50) << "----";
+    cout << setw(15) << "--------";
+    cout << setw(10) << "-----";
+    cout << setw(10) << "-----" << endl;
+
+    for (unsigned int i = 0; i < products.size(); i++) {
+        cout << setw(8) << products[i].sku;
+        cout << setw(50) << products[i].name;
+        cout << setw(15) << products[i].category;
+        cout << setw(10) << fixed << setprecision(2) << products[i].price;
+        cout << setw(10) << products[i].stock << endl;
+    }
 }
