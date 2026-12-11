@@ -7,6 +7,7 @@
 #include <fstream>
 #include <vector>
 #include <iomanip>
+#include <map>
 
 using namespace std;
 
@@ -26,6 +27,7 @@ void browse_products(vector<Product> products);
 int main() {
 
     vector<Product> products;
+    map<string, vector<Product>> categories;
 
     ifstream fin("products.txt");
 
@@ -44,7 +46,15 @@ int main() {
     }
     fin.close();
 
+    // making product groups by category
+    for (unsigned int i = 0; i < products.size(); i++){
+        string category = products[i].category;
+        categories[category].push_back(products[i]);
+    }
+
     cout << "Products loaded: " << products.size() << endl;
+
+    cout << "Categories: " << categories.size() << endl;
 
     int choice = 0;
 
