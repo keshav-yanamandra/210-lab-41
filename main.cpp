@@ -180,9 +180,42 @@ void browse_by_category(map<string, vector<Product>> &categories) {
 
 // adds a product to the cart
 void add_to_cart(vector<Product> &products, list<CartItem> &cart){
-    //i need to implement this function
-    cout << "need to code for add product" << endl;
-    cout << "products: " << products.size() << endl;
-    cout << "items in cart: " << cart.size() << endl;
+    // cout << "need to code for add product" << endl;
+    // cout << "products: " << products.size() << endl;
+    // cout << "items in cart: " << cart.size() << endl;
+    
+    string sku;
+    bool found = false;
+
+    cout << "Enter product SKU: ";
+    cin >> sku;
+
+    for (unsigned int i = 0; i < products.size(); i++){
+
+        if (products[i].sku == sku){
+
+            CartItem item;
+            item.product = products[i];
+
+            cout << "Enter quantity: ";
+            cin >> item.quantity;
+
+            if (cin && item.quantity > 0) {
+                cart.push_back(item);
+                cout << "Product added to cart" << endl;
+            }
+            else{
+                cout << "Invalid quantity" << endl;
+            }
+
+            found =true;
+            break;
+        }
+    }
+
+    if (!found){
+        cout << "Product not found" << endl;
+    }
+
 
 }
