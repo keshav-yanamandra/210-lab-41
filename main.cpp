@@ -32,6 +32,7 @@ void menu();
 void browse_products(vector<Product> products);
 void browse_by_category(map<string, vector<Product>> &categories);
 void add_to_cart(vector<Product> &products, list<CartItem> &cart);
+void display_cart(list<CartItem> cart);
 
 
 int main() {
@@ -94,8 +95,13 @@ int main() {
             add_to_cart(products, cart);
         }
 
-        else if(choice >= 4 && choice <= 8){
+        else if(choice == 4 || choice == 5 || choice == 7 || choice == 8){
             cout << "Coming soon" << endl;
+        }
+
+        // display cart - first I need to see what is in the cart after adding
+        else if (choice == 6) {
+            display_cart(cart);
         }
 
         else if (choice == 9){
@@ -216,6 +222,36 @@ void add_to_cart(vector<Product> &products, list<CartItem> &cart){
     if (!found){
         cout << "Product not found" << endl;
     }
-
-
 }
+
+// displays items in the cart and total price
+void display_cart(list<CartItem> cart){
+
+    if (cart.empty()){
+        cout << "Cart is empty" << endl;
+    }
+    else {
+        double total = 0;
+        int c = 1;
+
+        cout << endl;
+        cout << "Cart items:" << endl;
+        cout << "-----------" << endl;
+        
+        for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
+
+            double price = it->product.price * it->quantity;
+
+            cout << c << ". " << it->product.name << endl;
+            cout << "Quantity: " << it->quantity << endl;
+            cout << "Price: $" << fixed << setprecision(2) << price << endl;
+            cout << endl;
+
+            total = total + price;
+            c++;
+        }
+
+        cout << "Grand total: $" << fixed << setprecision(2) << total << endl;
+    }
+}
+
